@@ -1,0 +1,10 @@
+services:
+  api-gateway:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file: .env
+    volumes:
+      # config vendor di-mount: tambah/ubah vendor cukup edit file di ./clients, tanpa rebuild image
+      - ./clients:/app/clients:ro
+    restart: unless-stopped
